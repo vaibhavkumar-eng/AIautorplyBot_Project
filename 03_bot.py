@@ -53,3 +53,13 @@ while True:
         response = completion.choices[0].message.content
         pyperclip.copy(response)
 
+        # Step 5: Click at coordinates (1808, 1328)
+        pyautogui.click(1808, 1328)
+        time.sleep(1)  # Wait for 1 second to ensure the click is registered
+
+        # Step 6: Paste the text
+        pyautogui.hotkey('ctrl', 'v')
+        time.sleep(1)  # Wait for 1 second to ensure the paste command is completed
+
+        # Step 7: Press Enter
+        pyautogui.press('enter')
