@@ -31,3 +31,14 @@ while True:
 
     # Step 3: Copy the selected text to the clipboard
     pyautogui.hotkey('ctrl', 'c')
+    time.sleep(2)  # Wait for 1 second to ensure the copy command is completed
+    pyautogui.click(1994, 281)
+
+    # Step 4: Retrieve the text from the clipboard and store it in a variable
+    chat_history = pyperclip.paste()
+
+    # Print the copied text to verify
+    print(chat_history)
+    print(is_last_message_from_sender(chat_history))
+    if is_last_message_from_sender(chat_history):
+        completion = client.chat.completions.create(
